@@ -26,6 +26,14 @@ function doesEmailAleadyExistInDB(control: AbstractControl) {
   return of({ doesExistInDB: true });
 }
 
+// let initialEmailValue = '';
+// const savedForm = window.localStorage.getItem('saved-login-form');
+
+// if (savedForm) {
+//   const loadedForm = JSON.parse(savedForm);
+//   initialEmailValue = loadedForm.email;
+// }
+
 @Component({
   selector: 'app-login',
   standalone: true,
@@ -37,6 +45,7 @@ export class LoginComponent implements OnInit {
   private destroyRef = inject(DestroyRef);
 
   form = new FormGroup({
+    // email: new FormControl(initialEmailValue, {
     email: new FormControl('', {
       validators: [Validators.email, Validators.required],
       asyncValidators: [doesEmailAleadyExistInDB],
