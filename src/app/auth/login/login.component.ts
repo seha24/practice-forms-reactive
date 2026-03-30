@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { of } from 'rxjs';
+
 import {
   AbstractControl,
   FormControl,
@@ -15,6 +17,15 @@ function mustContainQuestionMark(control: AbstractControl) {
   return { doesNotContainQuestionMark: true };
 }
 
+function doesEmailAleadyExistInDB(control: AbstractControl) {
+  if (control.value !== 'seha@example.com') {
+    return of(null);
+  }
+
+  //invalid value, the of observable will emit an error object
+  return of({ doesExistInDB: true });
+}
+
 @Component({
   selector: 'app-login',
   standalone: true,
@@ -26,6 +37,7 @@ export class LoginComponent {
   form = new FormGroup({
     email: new FormControl('', {
       validators: [Validators.email, Validators.required],
+      asyncValidators: [doesEmailAleadyExistInDB],
     }),
     password: new FormControl('', {
       validators: [
