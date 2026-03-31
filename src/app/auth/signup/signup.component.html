@@ -172,4 +172,8 @@
 
     <button type="submit" class="button">Sign up</button>
   </p>
+
+  @if (form.invalid && form.touched) {
+    <p class="control-error">Invalid form — please check your inputs data.</p>
+  }
 </form>

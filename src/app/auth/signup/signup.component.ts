@@ -69,6 +69,12 @@ export class SignupComponent {
   });
 
   onSubmit() {
+    if (this.form.invalid) {
+      console.log('the form is invalid');
+
+      return;
+    }
+
     console.log(this.form);
   }
 
