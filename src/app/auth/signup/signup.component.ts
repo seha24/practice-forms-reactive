@@ -8,15 +8,17 @@ import {
   Validators,
 } from '@angular/forms';
 
-function isPasswordsEqual(control: AbstractControl) {
-  const password = control.get('password')?.value;
-  const confirmPassword = control.get('confirmPassword')?.value;
+function equalValues(controlName1: string, controlName2: string) {
+  return (control: AbstractControl) => {
+    const val1 = control.get(controlName1)?.value;
+    const val2 = control.get(controlName2)?.value;
 
-  if (password === confirmPassword) {
-    return null;
-  }
+    if (val1 === val2) {
+      return null;
+    }
 
-  return { passwordsNotEqual: true };
+    return { valuesNotEqual: true };
+  };
 }
 
 @Component({
@@ -41,7 +43,7 @@ export class SignupComponent {
           validators: [Validators.required, Validators.minLength(6)],
         }),
       },
-      { validators: [isPasswordsEqual] },
+      { validators: [equalValues('password', 'confirmPassword')] },
     ),
 
     firstName: new FormControl('', {
